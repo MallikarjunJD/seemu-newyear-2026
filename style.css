@@ -1,0 +1,196 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1b1f4b, #0b0d1a);
+  color: white;
+  overflow: hidden;
+}
+
+.stage {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* TEXT */
+#textArea {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 3;
+}
+
+.quote {
+  position: absolute;
+  font-size: 2.4rem;
+  opacity: 0;
+  max-width: 80%;
+  left: 50%;  
+  transform: translateX(-50%);
+
+}
+
+#memTitle {
+  font-size: 2.6rem;
+  margin-bottom: 20px;
+  opacity: 0;
+}
+
+#finalTitle {
+  font-size: 3.2rem;
+  opacity: 0;
+}
+
+#finalText {
+  font-size: 1.4rem;
+  line-height: 2rem;
+  margin-top: 20px;
+  opacity: 0;
+  color: #ffd1dc;
+}
+
+/* MEMORY IMAGES */
+/* MEMORY IMAGES */
+#memoryArea {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.memory {
+  position: absolute;
+  width: 220px;
+  border-radius: 18px;
+  opacity: 0;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+
+/* PARTICLES */
+#particles span {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: float 12s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-10vh);
+  }
+}
+
+/* OVERLAY */
+#overlay {  
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  top: 0;
+  left: 0;
+  z-index: 4;
+}
+#overlay.hidden {
+  display: none;
+}
+#overlay.fade-out {
+  animation: fadeOut 2s forwards;
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+#overlay.fade-in {
+  animation: fadeIn 2s forwards;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .memory {
+    width: 150px;
+  }
+  .quote {
+    font-size: 1.6rem;
+  }
+  #memTitle {
+    font-size: 1.8rem;
+  }
+  #finalTitle {
+    font-size: 2.4rem;
+  }
+  #finalText {
+    font-size: 1rem;
+    line-height: 1.6rem;
+  }
+}
+
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #15183a, #0b0d1a);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  text-align: center;
+}
+
+#lockScreen h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+#lockScreen p {
+  font-size: 1.4rem;
+  color: #ffd1dc;
+}
+#unlockButton {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #4a90e2;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+} 
+#unlockButton:hover {
+  background-color: #357abd;
+}
+#unlockButton:active {
+  background-color: #2c5f91;
+}
+#unlockButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(53, 122, 189, 0.5);
+}
+
+
