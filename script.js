@@ -1,7 +1,7 @@
 let memoriesVisible = false;
 
 /* ---------------- MIDNIGHT UNLOCK ---------------- */
-const unlockTime = new Date("2025-12-25T19:50:00");
+const unlockTime = new Date("2026-01-01T00:00:00");
 const lockScreen = document.getElementById("lockScreen");
 const countdownEl = document.getElementById("countdown");
 
